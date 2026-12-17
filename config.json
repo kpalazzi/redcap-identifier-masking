@@ -1,0 +1,31 @@
+{
+    "name": "Identifier Masking",
+    "description": "Adds a \"Hide identifier fields\" box to the User Rights dialog for each user and role. For users with it ticked, the values of fields marked as Identifiers (and calculated copies of them) are shown as \"***\" on data entry forms, reports, Logging, Email Logging, alerts, record search, Stats & Charts and the survey distribution pages, and can't be edited. Ticking the box also lowers \"Full Data Set\" export rights to \"Remove all identifier fields\", so REDCap itself removes identifiers from exports, the API and PDFs.",
+    "namespace": "HMRI\\IdentifierMasking",
+    "documentation": "README.md",
+    "framework-version": 16,
+    "authors": [
+        {
+            "name": "Kerrin Palazzi",
+            "email": "kerrin.palazzi@hmri.org.au",
+            "institution": "Hunter Medical Research Institute"
+        }
+    ],
+    "auth-ajax-actions": ["get-state"],
+    "project-settings": [
+        {
+            "key": "setup-checks",
+            "name": "<b>Identifier setup checks</b>",
+            "type": "descriptive"
+        },
+        {
+            "key": "mask-text",
+            "name": "<b>Mask text</b><br>The text shown instead of each hidden value, to users with \"Hide identifier fields\" ticked on the User Rights page. For example, with [hidden] a hidden email shows as [hidden]. Up to 20 characters; leave blank to use the default. Changing this later changes what is shown from then on; nothing stored is changed.<br><i>Default: ***</i>",
+            "required": false,
+            "type": "text"
+        }
+    ],
+    "compatibility": {
+        "redcap-version-min": "14.6.4"
+    }
+}
